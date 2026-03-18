@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>謎解き脱出ゲーム</title>
+<style>
+body {
+  margin:0;
+  background: linear-gradient(#ffe0f0,#e0f7ff);
+  font-family: Arial;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+#game {
+  width:350px;
+  background:#fff;
+  border-radius:20px;
+  padding:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+  text-align:center;
+}
+button {
+  margin:10px;
+  padding:10px 15px;
+  border:none;
+  border-radius:10px;
+  background:#a0c4ff;
+  cursor:pointer;
+}
+input {
+  padding:8px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+</style>
+</head>
+<body>
+<div id="game">
+  <h2>お部屋から脱出しよう！</h2>
+  <p id="text">あなたは鍵のかかった部屋にいる…</p>
+  <div id="actions"></div>
+</div>
+
+<script>
+const text = document.getElementById("text");
+const actions = document.getElementById("actions");
+
+let hasKey = false;
+
+function clearActions(){
+  actions.innerHTML = "";
+}
+
+function start(){
+  text.innerText = "部屋に机とドアがある。どうする？";
+  clearActions();
+
+  addButton("机を調べる", desk);
+  addButton("ドアを見る", door);
+}
+
+function addButton(label, func){
+  const btn = document.createElement("button");
+  btn.innerText = label;
+  btn.onclick = func;
+  actions.appendChild(btn);
+}
+
+function desk(){
+  text.innerText = "机の引き出しに暗証番号の箱がある！（ヒント：2+3=？）";
+  clearActions();
+
+  const input = document.createElement("input");
+  input.placeholder = "数字を入力";
+  actions.appendChild(input);
+
+  const btn = document.createElement("button");
+  btn.innerText = "開ける";
+  btn.onclick = ()=>{
+    if(input.value == "5"){
+      hasKey = true;
+      text.innerText = "鍵を手に入れた！";
+      start();
+    } else {
+      text.innerText = "違うみたい…";
+    }
+  };
+  actions.appendChild(btn);
+}
+
+function door(){
+  clearActions();
+  if(hasKey){
+    text.innerText = "鍵でドアを開けた！脱出成功✨";
+  } else {
+    text.innerText = "鍵がかかっている…";
+    addButton("戻る", start);
+  }
+}
+
+start();
+</script>
+</body>
+</html>
